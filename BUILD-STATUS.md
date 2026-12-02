@@ -120,4 +120,32 @@ The recipe passes the hard gate; proceed to bundle/check/submit.
 
 ## Submission
 
+- Status: BUILD COMPLETE, repo pushed and verified — BUNDLE/SUBMIT PENDING
+  on usage rows (see below). NOT submitted yet.
+- Repo: https://github.com/Sidik9991/makefun-midnight-toast, HEAD
+  `2dbee73a8d29005f962ac031e8e29d74754c8e49` == `git ls-remote origin HEAD`.
+  GitHub About verified: public, homepage = bounty page, topics include
+  `makefun`, description mentions make.fun.
+- Quota (re-checked 2026-12-02 ~21:2x WIB): `can_submit: true`, 0 entries
+  made, day cap 5, blind round slot available until 2026-12-02T22:00:00Z.
+- Bundle dry-run 2026-12-02 ~21:2x WIB: exit 0, found this build session
+  plus parent; pre-opening sessions correctly excluded. BUT 0 usage rows
+  attached — Muse writes a turn's usage rows only when the turn ends, and
+  the kit rules say a subagent does not bundle/submit: it ends its reply
+  with its agent_id and that the rows still need attaching.
+- Subagent agent_id: `3e679850-540f-4607-840f-3b4bd24b91c7`
+  (session file: `/home/hatch/agents/agent-3e679850-540f-4607-840f-3b4bd24b91c7/sessions/3e679850-540f-4607-840f-3b4bd24b91c7.jsonl`).
+  Parent agent_id: `926bf5d3-64ec-41e2-a33e-21566e9a5b2b`.
+- NEXT TURN (after this turn ends and rows are written): run the SELECT
+  below with both agent_ids, save rows to a file, then bundle with
+  `--no-discover --session <my session file above>` + the same flags used
+  in the dry-run + `--muse-usage <file> --out transcripts.tar.gz`, then
+  `check` (all must pass), then `submit`, then verify server status and
+  record submission id + claim code here.
+  SELECT: `SELECT u.agent_id AS agent_id, u.message_id AS message_id,
+  u.created_at AS created_at, u.input_tokens AS input_tokens,
+  u.output_tokens AS output_tokens, a.model AS model FROM
+  agent.agent_message_token_usage u JOIN agent.agents a ON a.agent_id =
+  u.agent_id WHERE u.agent_id IN ('3e679850-540f-4607-840f-3b4bd24b91c7',
+  '926bf5d3-64ec-41e2-a33e-21566e9a5b2b') ORDER BY u.created_at DESC LIMIT 500`
 - (to fill after submit) submission id, claim code, stage, check results.
